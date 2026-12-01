@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf6f8">
+  <title>日記</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="header">
+      <div class="mascot">
+        <img src="images/penguin.jpg" alt="ぺんぎん">
+      </div>
+      <div>
+        <p class="eyebrow">MY LITTLE DIARY</p>
+        <h1>日記</h1>
+        <p class="subtitle">今日の気持ちを、そっと残そう。</p>
+      </div>
+    </header>
+
+    <!-- 日記を書く -->
+    <section class="panel today-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TODAY</p>
+          <h2 id="today-label">今日の日記</h2>
+        </div>
+        <span class="date-chip" id="today-date"></span>
+      </div>
+
+      <div class="date-editor">
+        <label for="entry-date">日記の日付</label>
+        <input id="entry-date" type="date">
+        <button id="back-to-today" class="text-button" type="button">
+          今日に戻る
+        </button>
+      </div>
+
+      <p class="question" id="mood-question">
+        今日はどんな一日だった？
+      </p>
+
+      <div class="mood-options" role="group" aria-label="今日の気分">
+        <button class="mood-button" data-mood="good" type="button" aria-pressed="false">
+          <img class="mood-photo" src="mood-good.jpg" alt="">
+          <span>いい日</span>
+        </button>
+
+        <button class="mood-button" data-mood="normal" type="button" aria-pressed="false">
+          <img class="mood-photo" src="mood-normal.jpg" alt="">
+          <span>普通の日</span>
+        </button>
+
+        <button class="mood-button" data-mood="bad" type="button" aria-pressed="false">
+          <img class="mood-photo" src="mood-bad.jpg" alt="">
+          <span>悪い日</span>
+        </button>
+      </div>
+
+      <label class="diary-label" for="diary-text">
+        今日あったこと・感じたこと
+      </label>
+
+      <textarea
+        id="diary-text"
+        rows="5"
+        maxlength="1000"
+        placeholder="小さなことでも大丈夫。今日のことを書いてみよう。"
+      ></textarea>
+
+      <div class="editor-footer">
+        <span id="char-count">0 / 1000</span>
+        <button id="save-button" class="primary-button" type="button">
+          日記を保存する
+        </button>
+      </div>
+
+      <p id="save-message" class="save-message" aria-live="polite"></p>
+    </section>
+
+    <!-- 日記の統計 -->
+    <section class="panel stats-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR DAYS</p>
+          <h2>日々の記録</h2>
+        </div>
+        <img class="section-photo" src="penguin.jpg" alt="">
+      </div>
+
+      <div class="stats-tabs">
+        <button class="stats-tab active" type="button" data-period="all">
+          総合
+        </button>
+        <button class="stats-tab" type="button" data-period="month">
+          今月
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="stat good-stat">
+          <strong id="good-count">0</strong>
+          <span>いい日</span>
+        </div>
+
+        <div class="stat normal-stat">
+          <strong id="normal-count">0</strong>
+          <span>普通の日</span>
+        </div>
+
+        <div class="stat bad-stat">
+          <strong id="bad-count">0</strong>
+          <span>悪い日</span>
+        </div>
+      </div>
+
+      <p id="stats-caption" class="stats-caption">これまでの記録</p>
+      <p class="privacy-note">日記はこのブラウザの中に保存されます。</p>
+    </section>
+
+    <!-- 単語ランキング -->
+    <section class="panel ranking-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WORD RANKING</p>
+          <h2>単語ランキング</h2>
+        </div>
+        <img class="section-photo" src="reading.jpg" alt="">
+      </div>
+
+      <div class="ranking-periods">
+        <button class="ranking-period active" type="button" data-ranking-period="all">
+          全期間
+        </button>
+        <button class="ranking-period" type="button" data-ranking-period="month">
+          今月
+        </button>
+      </div>
+
+      <div class="ranking-controls">
+        <label for="ranking-month">集計する月</label>
+        <input id="ranking-month" type="month">
+      </div>
+
+      <ol id="word-ranking" class="word-ranking">
+        <li class="ranking-empty">日記を書くと、単語ランキングが表示されるよ。</li>
+      </ol>
+
+      <p class="ranking-note">
+        ランキングの単語を押すと、その単語が使われた日記を探せるよ。
+      </p>
+
+      <!-- 単語検索結果 -->
+      <div id="word-search-results" class="word-search-results" hidden>
+        <div class="word-search-heading">
+          <h3 id="word-search-title">単語の検索結果</h3>
+          <button id="close-word-search" class="small-button" type="button">
+            閉じる
+          </button>
+        </div>
+        <div id="word-search-list"></div>
+      </div>
+
+      <!-- 単語設定 -->
+      <div class="word-settings">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MY WORDS</p>
+            <h2>単語の設定</h2>
+          </div>
+        </div>
+
+        <p class="word-settings-description">
+          気になる単語をランキングに追加したり、集計から除外したりできるよ。
+        </p>
+
+        <div class="word-add-row">
+          <input
+            id="word-setting-input"
+            type="text"
+            maxlength="40"
+            placeholder="登録したい単語"
+            aria-label="登録したい単語"
+          >
+
+          <select id="word-setting-type" aria-label="単語の設定">
+            <option value="track">ランキングに追加</option>
+            <option value="exclude">ランキングから除外</option>
+          </select>
+
+          <button id="add-word-setting" class="primary-button" type="button">
+            登録
+          </button>
+        </div>
+
+        <p id="word-setting-message" class="save-message" aria-live="polite"></p>
+
+        <div class="word-setting-group">
+          <h3>ランキングに追加した単語</h3>
+          <p class="word-setting-hint">
+            登録した単語は、出現回数が少なくてもランキングに表示されるよ。
+          </p>
+          <ul id="tracked-word-list" class="word-setting-list"></ul>
+        </div>
+
+        <div class="word-setting-group">
+          <h3>ランキングから除外する単語</h3>
+          <p class="word-setting-hint">
+            ここに登録した単語は、ランキングに表示されなくなるよ。
+          </p>
+          <ul id="excluded-word-list" class="word-setting-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- バックアップ -->
+    <section class="panel backup-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BACKUP</p>
+          <h2>データのバックアップ</h2>
+        </div>
+        <img class="section-photo" src="nbackup.jpg" alt="">
+      </div>
+
+      <p class="backup-description">
+        日記と単語設定をファイルとして保存したり、バックアップから復元したりできます。
+      </p>
+
+      <div class="backup-actions">
+        <button id="export-button" class="primary-button" type="button">
+          バックアップを書き出す
+        </button>
+
+        <label class="secondary-button" for="import-file">
+          バックアップを読み込む
+        </label>
+
+        <input
+          id="import-file"
+          type="file"
+          accept=".json,application/json"
+          hidden
+        >
+      </div>
+
+      <p id="backup-message" class="save-message" aria-live="polite"></p>
+    </section>
+
+    <!-- 日記一覧 -->
+    <section class="panel history-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MEMORIES</p>
+          <h2>これまでの日記</h2>
+        </div>
+        <span class="history-count" id="history-count">0件</span>
+      </div>
+
+      <div id="diary-list" class="diary-list">
+        <p class="empty-state">
+          まだ日記がありません。今日の出来事を残してみよう！
+        </p>
+      </div>
+    </section>
+
+    <footer>今日という一日を、大切に。</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
