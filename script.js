@@ -5,7 +5,7 @@ const WORD_SETTINGS_KEY = "penguin-diary-word-settings-v1";
 const moodInfo = {
   good: {
     label: "いい日",
-    image: "mood-good.jpg"
+    image: "mood-good.png"
   },
   normal: {
     label: "普通の日",
